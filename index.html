@@ -34,9 +34,11 @@ img{max-width:100%;display:block}
 .bar .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
 .brand{font:800 17px Archivo,sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
 .brand b{color:var(--orange)}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:38px;height:auto;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+@media(max-width:600px){.brand span{display:none}}
 .nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
 .nav::-webkit-scrollbar{display:none}
-.nav a{flex:none;color:#d7dbe4;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.nav a{flex:none;color:#d7dbe4;text-decoration:none;padding:10px 9px;border-radius:8px;font-weight:500;white-space:nowrap;min-height:44px;display:flex;align-items:center}
 .nav a:hover{background:var(--navy2);color:#fff}
 .nav a.on{background:var(--orange);color:#fff}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
@@ -143,6 +145,26 @@ tr.hl td{background:light-dark(#fdf1e8,#2a2219)}
 .lb .ctl.x{top:10px;right:12px;bottom:auto;left:auto;transform:none}
 .lb .ctl button{background:#2b3a55}.lb .ctl.x button{background:var(--orange)}
 .lb .cap{position:absolute;top:16px;left:16px;right:72px;color:#cfd5e1;font-size:14px}
+/* sobre mí */
+.about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
+.profile{background:var(--navy);color:#fff;border-radius:18px;padding:28px 24px;text-align:center;position:relative;overflow:hidden}
+.profile::after{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;background:var(--orange);opacity:.18}
+.avatar{width:120px;height:120px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--orange),#c8612a);font:800 44px Archivo,sans-serif;color:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+.profile h3{color:#fff;font-size:22px;margin-bottom:4px}
+.profile .role{color:#cfd5e1;font-size:15px;margin:0 auto 18px}
+.profile dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;text-align:left;font-size:14px;margin:0;position:relative;z-index:1}
+.profile dt{color:#8f9ab0}.profile dd{margin:0;color:#e6e9ef}
+.profile .btn{margin-top:20px;position:relative;z-index:1}
+.learn{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.learn li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.learn li b{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--teal);color:#fff;font:800 14px Archivo,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.chips a{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;text-decoration:none;color:var(--ink);font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.chips a:hover{border-color:var(--orange)}
+a.linkcard{display:flex;align-items:center;gap:16px}.linkcard img{width:56px;height:auto;flex:none}.linkcard strong{display:block;font:600 19px Archivo,sans-serif}.linkcard small{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.ig{background:linear-gradient(135deg,#f58529,#dd2a7b 55%,#8134af)!important}
+.gh{width:56px;height:56px;flex:none;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 18px Archivo,sans-serif}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
 footer{background:var(--navy);color:#aab3c4;margin-top:56px;font-size:14px}
 footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
@@ -153,7 +175,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 28px;justify
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#inicio">Arq. de <b>Computadoras</b></a>
+    <a class="brand" href="#inicio"><img src="img/logo-its.png" alt="Escudo del Instituto Tecnológico de Saltillo" width="38" height="39"><span>Arq. de <b>Computadoras</b></span></a>
     <nav class="nav" id="nav" aria-label="Secciones">
       <a href="#inicio">Inicio</a>
       <a href="#unidad-1">Unidad 1</a>
@@ -164,6 +186,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 28px;justify
       <a href="#tareas">Tareas</a>
       <a href="#galeria">Galería</a>
       <a href="#documentos">Documentos</a>
+      <a href="#sobre-mi">Sobre mí</a>
     </nav>
   </div>
 </header>
@@ -174,6 +197,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 28px;justify
   <div class="hero">
     <div class="wrap">
       <div>
+        <img src="img/logo-its.png" alt="Escudo del Instituto Tecnológico de Saltillo" width="72" height="74" style="display:block;margin-bottom:16px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))">
         <span class="tag">Proyecto final</span>
         <h1>Arquitectura de Computadoras</h1>
         <p class="lead" style="color:#cfd5e1">Todo el temario de la materia en un solo lugar: las cuatro unidades con las exposiciones de cada equipo, las prácticas de laboratorio con placas madre y procesadores reales, y las tareas de investigación, diseño y cotización de equipos.</p>
@@ -204,6 +228,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 28px;justify
       <a class="card" href="#tareas"><span class="num">5 tareas</span><h3>Procesadores, RAM, gamas, diseño y cotización</h3><p>De investigar 20 procesadores a cotizar 6 equipos completos en Saltillo y por Internet.</p></a>
       <a class="card" href="#galeria"><span class="num">6 fotos</span><h3>Galería del laboratorio</h3><p>Fotografías tomadas durante las prácticas.</p></a>
       <a class="card" href="#documentos"><span class="num">PDF</span><h3>Documentos y bibliografía</h3><p>Reportes, tareas y presentaciones para descargar, y las fuentes consultadas.</p></a>
+      <a class="card" href="#sobre-mi"><span class="num">Autor</span><h3>Sobre mí</h3><p>Quién hizo esta página, qué aprendí en la materia y cómo contactarme.</p></a>
     </div>
   </div>
 </section>
@@ -657,6 +682,68 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 28px;justify
     </div>
   </div>
 </section>
+
+<!-- ================= SOBRE MÍ ================= -->
+<section class="view" id="v-sobre-mi">
+  <div class="wrap head">
+    <p class="kicker">Autor del proyecto</p>
+    <h2>Sobre mí</h2>
+    <div class="about">
+      <aside class="profile">
+        <div class="avatar" aria-hidden="true">AC</div>
+        <h3>Alfredo Colunga Sánchez</h3>
+        <p class="role">Estudiante de Ingeniería en Sistemas Computacionales</p>
+        <dl>
+          <dt>Escuela</dt><dd>Instituto Tecnológico de Saltillo (TecNM)</dd>
+          <dt>Semestre</dt><dd>5.º semestre</dd>
+          <dt>Grupo</dt><dd>6AC · 18:00 – 19:00</dd>
+          <dt>Materia</dt><dd>Arquitectura de Computadoras</dd>
+          <dt>Docente</dt><dd>Miguel Maldonado Leza</dd>
+          <dt>Ciudad</dt><dd>Saltillo, Coahuila</dd>
+        </dl>
+        <a class="btn" href="https://github.com/Alfredo-Colunga-Sanchez" target="_blank" rel="noopener">Mi perfil de GitHub</a>
+      </aside>
+      <div>
+        <p class="lead" style="margin-top:0">Soy estudiante de Ingeniería en Sistemas Computacionales en el Tecnológico de Saltillo. Hice esta página como proyecto final de Arquitectura de Computadoras para reunir en un solo lugar todo lo que vimos en el semestre: la teoría de las cuatro unidades, las exposiciones de mis compañeros, las prácticas de laboratorio y mis tareas.</p>
+        <p>En la Unidad 2 expuse con mi equipo la estructura y el funcionamiento de la CPU, junto con Dair Antonio Riojas Quintero, Omar Said Hernández Buendía y Jorge Osvaldo Romo Coronel.</p>
+        <h3 class="sec" style="margin-top:28px">Lo que aprendí en la materia</h3>
+        <ul class="learn">
+          <li><b>1</b><span><strong>Cómo está organizada una computadora por dentro:</strong> los modelos Von Neumann y Harvard, la CPU, la memoria, los buses y la entrada/salida.</span></li>
+          <li><b>2</b><span><strong>Cómo trabaja el procesador:</strong> los registros, el ciclo de instrucción, la segmentación y los modos de direccionamiento.</span></li>
+          <li><b>3</b><span><strong>A reconocer hardware real:</strong> identificar sockets, chipsets, memoria y ranuras en placas madre, y leer los datos grabados en un procesador.</span></li>
+          <li><b>4</b><span><strong>A elegir componentes compatibles:</strong> diseñar equipos por gama cuidando socket, tipo de memoria y fuente, y cotizarlos comparando tiendas de Saltillo contra compras en línea.</span></li>
+          <li><b>5</b><span><strong>Por qué hoy todo es paralelo:</strong> la ley de Amdahl, la taxonomía de Flynn y cómo se comunican los procesadores en sistemas multinúcleo.</span></li>
+        </ul>
+        <h3 class="sec" style="margin-top:28px">Enlaces</h3>
+        <div class="grid two links">
+          <a class="card linkcard" href="https://saltillo.tecnm.mx/" target="_blank" rel="noopener">
+            <img src="img/logo-its.png" alt="" width="56" height="57">
+            <span><span class="num">Portal oficial</span><strong>TecNM Campus Saltillo</strong><small>saltillo.tecnm.mx ↗</small></span>
+          </a>
+          <a class="card linkcard" href="https://github.com/Alfredo-Colunga-Sanchez" target="_blank" rel="noopener">
+            <span class="gh" aria-hidden="true">GH</span>
+            <span><span class="num">Mis proyectos</span><strong>GitHub</strong><small>github.com/Alfredo-Colunga-Sanchez ↗</small></span>
+          </a>
+          <a class="card linkcard" href="https://www.instagram.com/freddyy_2305/" target="_blank" rel="noopener">
+            <span class="gh ig" aria-hidden="true">IG</span>
+            <span><span class="num">Contacto personal</span><strong>Instagram</strong><small>@freddyy_2305 ↗</small></span>
+          </a>
+        </div>
+        <h3 class="sec" style="margin-top:28px">Mis trabajos en esta página</h3>
+        <div class="chips">
+          <a href="#practicas">Prácticas 1 y 2</a>
+          <a href="#t-cpu">Investigación de procesadores</a>
+          <a href="#t-ram">Memorias RAM</a>
+          <a href="#t-gamas">Gamas de equipos</a>
+          <a href="#t-diseno">Diseño de equipos</a>
+          <a href="#t-cot">Cotización</a>
+          <a href="#unidad-2">Exposición Unidad 2</a>
+          <a href="#documentos">Documentos en PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer><div class="wrap"><span>Arquitectura de Computadoras · Instituto Tecnológico de Saltillo · 2026</span><span>Alfredo Colunga Sánchez · Grupo 6AC</span></div></footer>
@@ -675,7 +762,7 @@ const pad=n=>String(n).padStart(2,'0');
 const money=n=>'$'+n.toLocaleString('es-MX');
 
 /* rutas */
-const views=['inicio','unidad-1','unidad-2','unidad-3','unidad-4','practicas','tareas','galeria','documentos'];
+const views=['inicio','unidad-1','unidad-2','unidad-3','unidad-4','practicas','tareas','galeria','documentos','sobre-mi'];
 const owner={};
 document.querySelectorAll('.view').forEach(v=>v.querySelectorAll('[id]').forEach(e=>owner[e.id]=v.id.slice(2)));
 function route(){
