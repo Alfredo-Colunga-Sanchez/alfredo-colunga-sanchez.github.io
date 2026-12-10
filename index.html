@@ -107,6 +107,7 @@ tr.hl td{background:light-dark(#fdf1e8,#2a2219)}
 .stack3 div{border-radius:8px;padding:8px 12px;color:#fff;font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:10px}
 /* fotos */
 .ph{border-radius:10px;width:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;background:var(--soft)}
+.p4ph{aspect-ratio:4/5}
 .cpu{width:110px;height:110px;object-fit:cover;border-radius:10px;float:right;margin:0 0 10px 14px;cursor:zoom-in}
 /* presentaciones */
 .deck{background:var(--navy);border-radius:16px;padding:14px;color:#fff;margin:14px 0}
@@ -280,9 +281,9 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 28px;justify
     </div>
     <h2 class="sec">Trabajo práctico</h2>
     <div class="grid">
-      <a class="card" href="#practicas"><span class="num">Laboratorio</span><h3>Prácticas 1 y 2</h3><p>Tres placas madre (dos de escritorio LGA 775 y una de servidor) y tres procesadores Intel identificados por su encapsulado.</p></a>
+      <a class="card" href="#practicas"><span class="num">Laboratorio</span><h3>Prácticas 1, 2 y 4</h3><p>Tres placas madre (dos de escritorio LGA 775 y una de servidor), tres procesadores Intel identificados por su encapsulado y el desensamble completo de un equipo HP.</p></a>
       <a class="card" href="#tareas"><span class="num">5 tareas</span><h3>Procesadores, RAM, gamas, diseño y cotización</h3><p>De investigar 20 procesadores a cotizar 6 equipos completos en Saltillo y por Internet.</p></a>
-      <a class="card" href="#galeria"><span class="num">6 fotos</span><h3>Galería del laboratorio</h3><p>Fotografías tomadas durante las prácticas.</p></a>
+      <a class="card" href="#galeria"><span class="num">9 fotos</span><h3>Galería del laboratorio</h3><p>Fotografías tomadas durante las prácticas.</p></a>
       <a class="card" href="#documentos"><span class="num">PDF</span><h3>Documentos y bibliografía</h3><p>Reportes, tareas y presentaciones para descargar, y las fuentes consultadas.</p></a>
       <a class="card" href="#sobre-mi"><span class="num">Autor</span><h3>Sobre mí</h3><p>Quién hizo esta página, qué aprendí en la materia y cómo contactarme.</p></a>
     </div>
@@ -616,8 +617,8 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 28px;justify
   <div class="wrap head">
     <p class="kicker">Laboratorio</p>
     <h2>Prácticas de laboratorio</h2>
-    <p class="lead">Identificación de placas madre y procesadores reales: qué se puede leer en cada pieza y cómo saber si son compatibles entre sí.</p>
-    <div class="sublinks"><a href="#p1">Práctica 1 · Placas madre</a><a href="#p2">Práctica 2 · Procesadores</a><a href="#p-compat">Compatibilidad</a></div>
+    <p class="lead">Identificación de placas madre y procesadores reales, y el desensamble completo de un equipo HP: qué se puede leer en cada pieza y cómo saber si son compatibles entre sí.</p>
+    <div class="sublinks"><a href="#p1">Práctica 1 · Placas madre</a><a href="#p2">Práctica 2 · Procesadores</a><a href="#p4">Práctica 4 · Desensamble HP</a><a href="#p-compat">Compatibilidad</a></div>
 
     <div class="sec" id="p1">
       <h3>Práctica 1 · Placas madre</h3>
@@ -658,12 +659,43 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 28px;justify
       <p class="sec"><b>Conclusión:</b> más GHz no siempre es más rendimiento. El E2140 a 1.60 GHz, con dos núcleos y arquitectura Core, supera al Celeron D de 3.20 GHz y consume menos.</p>
     </div>
 
+    <div class="sec" id="p4">
+      <h3>Práctica 4 · Desensamble y análisis de placa madre</h3>
+      <p><b>Objetivo:</b> desarmar una computadora HP del laboratorio (inventario 223), sacar su placa madre para identificar cada componente y volver a armarla, comprobando que enciende y da señal de video.</p>
+      <div class="grid">
+        <div class="card"><img class="ph p4ph zoom" src="img/fotos/7.jpg" alt="Interior del gabinete HP antes de desarmarlo" data-cap="Figura 1 · Interior del gabinete HP antes de desarmarlo"><h4 style="margin-top:12px">1 · Apertura del gabinete</h4><p>Con el equipo sin corriente se quitó la tapa y se ubicó cada parte: fuente abajo, disipador sobre el procesador, ventilador trasero y cables de la fuente.</p></div>
+        <div class="card"><img class="ph p4ph zoom" src="img/fotos/8.jpg" alt="Placa madre fuera del gabinete con el disipador y la tarjeta Wi-Fi" data-cap="Figura 2 · Placa madre fuera del gabinete, con el disipador y la tarjeta Wi-Fi TP-Link"><h4 style="margin-top:12px">2 · Extracción de la placa</h4><p>Se desconectaron los cables de 4 y 6 pines de HP, el SATA y los ventiladores; se quitaron la tarjeta Wi-Fi PCIe x1 y el disipador, y se sacó la placa por los bordes.</p></div>
+        <div class="card"><img class="ph p4ph zoom" src="img/fotos/9.jpg" alt="Detalle de la placa madre HP con socket LGA 1151 y ranuras DDR4" data-cap="Figura 3 · Detalle de la placa HP: socket LGA 1151, 4 ranuras DDR4, chipset y ranuras PCIe/PCI"><h4 style="margin-top:12px">3 · Identificación</h4><p>Se leyó la serigrafía de la placa para ubicar socket, memoria, chipset, ranuras, SATA, BIOS y puertos. Al rearmarla, el equipo pasó el POST y dio video.</p></div>
+      </div>
+      <div class="tbl scroll sec"><table class="stack"><thead><tr><th>Componente</th><th>Lo que se observó</th><th>Función</th></tr></thead><tbody>
+        <tr><td>Socket</td><td>Intel LGA 1151 con el procesador puesto</td><td>Conecta el procesador con la placa</td></tr>
+        <tr><td>Memoria</td><td>4 ranuras DDR4 (DIMM1–DIMM4), dos negras y dos blancas</td><td>Datos y programas en uso, en doble canal</td></tr>
+        <tr><td>Chipset (PCH)</td><td>Chip de Intel sin disipador</td><td>Controla SATA, USB, red, audio y PCIe secundarias</td></tr>
+        <tr><td>VRM</td><td>Bobinas doradas y capacitores junto al socket</td><td>Baja los 12 V de la fuente a ~1 V para la CPU</td></tr>
+        <tr><td>Expansión</td><td>1 PCIe x16, 2 PCIe x1, 1 PCI y 2 M.2 (Wi-Fi y SSD)</td><td>Tarjetas de video, red, Wi-Fi y SSD NVMe</td></tr>
+        <tr><td>Almacenamiento</td><td>4 puertos SATA azules y conector SATAPWR</td><td>Discos duros, SSD y unidades ópticas</td></tr>
+        <tr><td>Alimentación</td><td>Conectores de 4 y 6 pines propios de HP</td><td>Reciben los voltajes de la fuente</td></tr>
+        <tr><td>BIOS y CMOS</td><td>Chip BIOS, pila CR2032, botón CMOS y Super I/O Nuvoton</td><td>Arranque, configuración, hora y sensores</td></tr>
+        <tr><td>Puertos</td><td>Atrás: VGA, 2 DisplayPort, RJ-45 y USB · Frente: 4 USB</td><td>Monitores, red y periféricos</td></tr>
+      </tbody></table></div>
+      <div class="tbl scroll sec"><table class="stack"><thead><tr><th>Característica</th><th>Placas de escritorio de la práctica 1</th><th>Placa HP de la práctica 4</th></tr></thead><tbody>
+        <tr><td>Socket</td><td>LGA 775</td><td>LGA 1151</td></tr>
+        <tr><td>Memoria</td><td>DDR2, 2 ranuras</td><td>DDR4, 4 ranuras</td></tr>
+        <tr><td>Chipset</td><td>Puente norte y puente sur</td><td>Un solo chip (PCH)</td></tr>
+        <tr><td>Almacenamiento</td><td>SATA I y SATA II</td><td>SATA y M.2 para SSD</td></tr>
+        <tr><td>Video</td><td>VGA (solo la ECS)</td><td>VGA y 2 DisplayPort</td></tr>
+      </tbody></table></div>
+      <p class="sec"><b>Conclusión:</b> desarmar en orden (sin corriente, descargando la estática y fijándose dónde va cada cable) permite rearmar el equipo sin problemas: dio video al primer intento. Comparada con las placas de la práctica 1, se ve cómo cambió la arquitectura: de DDR2 a DDR4, el puente norte desapareció dentro del procesador y llegaron las ranuras M.2.</p>
+      <p><a class="btn" href="docs/practica-4-desensamble-hp.pdf" target="_blank" rel="noopener">Ver reporte completo (PDF)</a></p>
+    </div>
+
     <div class="sec" id="p-compat">
       <h3>¿Qué procesador va en qué placa?</h3>
       <div class="tbl"><table class="stack"><thead><tr><th>Placa madre</th><th>Socket</th><th>Procesador compatible</th></tr></thead><tbody>
         <tr><td>ECS / HP RC410-M (verde)</td><td>LGA 775</td><td>Celeron D 352</td></tr>
         <tr><td>MSI LX-3140 (roja)</td><td>LGA 775</td><td>Celeron D 352 y Pentium E2140</td></tr>
         <tr><td>HP de servidor</td><td>2 × Socket 604</td><td>Xeon (hasta dos)</td></tr>
+        <tr><td>HP de la práctica 4</td><td>LGA 1151</td><td>Ninguno de los tres; usa Intel Core más recientes</td></tr>
       </tbody></table></div>
     </div>
   </div>
@@ -735,7 +767,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 28px;justify
 <!-- ================= GALERÍA ================= -->
 <section class="view" id="v-galeria">
   <div class="wrap head">
-    <p class="kicker">Práctica 1</p>
+    <p class="kicker">Prácticas 1 y 4</p>
     <h2>Galería del laboratorio</h2>
     <p class="lead">Fotografías tomadas durante las prácticas. Toca una foto para verla en grande.</p>
     <div class="grid" id="galG"></div>
@@ -752,7 +784,8 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 28px;justify
     <div class="grid two">
       <div class="card"><h3>Prácticas</h3><ul class="dl">
         <li><a href="docs/practica-1-placas-madre.pdf" target="_blank" rel="noopener">Reporte de práctica 1 · Placas madre</a></li>
-        <li><a href="docs/practica-2-procesadores.pdf" target="_blank" rel="noopener">Reporte de práctica 2 · Procesadores (CPU)</a></li></ul></div>
+        <li><a href="docs/practica-2-procesadores.pdf" target="_blank" rel="noopener">Reporte de práctica 2 · Procesadores (CPU)</a></li>
+        <li><a href="docs/practica-4-desensamble-hp.pdf" target="_blank" rel="noopener">Reporte de práctica 4 · Desensamble y placa madre HP</a></li></ul></div>
       <div class="card"><h3>Tareas</h3><ul class="dl">
         <li><a href="docs/tarea-procesadores.pdf" target="_blank" rel="noopener">Investigación de procesadores</a></li>
         <li><a href="docs/tarea-memorias-ram.pdf" target="_blank" rel="noopener">Memorias RAM a partir de DDR3</a></li>
@@ -900,7 +933,7 @@ document.querySelectorAll('.deck').forEach(d=>{
 });
 
 /* galería */
-const fotos=[['HP RC410-M','Placa ECS/HP RC410-M con su procesador a un lado'],['LX-3140','Placa KINIX / MSI LX-3140 con ranuras DDR2 verde y naranja'],['Placa dual socket HP','Placa de servidor HP con dos sockets y sus ranuras de memoria'],['Placa dual socket HP · otra vista','Ranuras de expansión y panel trasero de la placa de servidor'],['Inspección de placa','Socket, ranuras DIMM, conectores SATA/IDE y alimentación'],['Procesadores','Pentium Dual-Core E2140, Xeon y Celeron D']];
+const fotos=[['HP RC410-M','Placa ECS/HP RC410-M con su procesador a un lado'],['LX-3140','Placa KINIX / MSI LX-3140 con ranuras DDR2 verde y naranja'],['Placa dual socket HP','Placa de servidor HP con dos sockets y sus ranuras de memoria'],['Placa dual socket HP · otra vista','Ranuras de expansión y panel trasero de la placa de servidor'],['Inspección de placa','Socket, ranuras DIMM, conectores SATA/IDE y alimentación'],['Procesadores','Pentium Dual-Core E2140, Xeon y Celeron D'],['Equipo HP por dentro','Práctica 4: el gabinete antes de desarmarlo'],['Placa HP extraída','Práctica 4: la placa junto al disipador y la tarjeta Wi-Fi'],['Placa HP LGA 1151','Práctica 4: socket, 4 ranuras DDR4, chipset y ranuras PCIe/PCI']];
 const fset=fotos.map((f,i)=>({src:`img/fotos/${i+1}.jpg`,cap:f[0]+' · '+f[1]}));
 document.getElementById('galG').innerHTML=fotos.map((f,i)=>`<div class="card"><img class="ph" src="img/fotos/${i+1}.jpg" alt="${f[1]}" data-g="${i}" loading="lazy"><h4 style="margin-top:12px">${f[0]}</h4><p class="note">${f[1]}</p></div>`).join('');
 document.getElementById('galG').addEventListener('click',e=>{if(e.target.dataset.g)open(fset,+e.target.dataset.g)});
